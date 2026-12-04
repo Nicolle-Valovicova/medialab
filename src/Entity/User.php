@@ -7,9 +7,12 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 
 #[ORM\Table(name: '`users`')]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
+#[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
 class User
 {
     #[ORM\Id]
@@ -113,12 +116,13 @@ class User
 
         return $this;
     }
-
     public function getRole(): array
     {
-        return $this->role;
-    }
+        $role = $this->role;
+        $role[] = 'ROLE_USER';
 
+        return array_unique($role);
+    }
     public function setRole(array $role): static
     {
         $this->role = $role;

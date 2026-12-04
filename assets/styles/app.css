@@ -1,3 +1,40 @@
+:root {
+    --navy: #0e2a47;
+    --teal: #0fa3b1;
+    --green: #2e9e5b;
+    --yellow: #f2c14e;
+    --red: #d64545;
+    --background: #f4f6f8;
+}
+* {
+    margin: 0;
+    padding: 0;
+}
 body {
     background-color: skyblue;
+}
+.home-bg {
+    height: 100vh;
+    width: 100vw;
+    position: absolute;
+    background-image: url(../imgs/homeBg.png);
+    background-position: center; /* Center the image */
+    background-repeat: no-repeat; /* Do not repeat the image */
+    background-size: cover;
+    z-index: -10000;
+}
+.form-position {
+    width: 700px;
+    float: right;
+    align-items: center;
+    display: block;
+    justify-content: center;
+    right: 0;
+    background-color: var(--background);
+    height: 100vh;
+}
+.login-form {
+    display: flex;
+    width: 500px;
+    flex-direction: column;
 }
