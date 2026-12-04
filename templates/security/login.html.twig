@@ -7,7 +7,6 @@
     <div class="form-position">
 
     <form method="post" class="login-form">
-        <img src="" alt="">
         {% if error %}
             <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
         {% endif %}
