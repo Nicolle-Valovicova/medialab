@@ -11,7 +11,12 @@
     padding: 0;
 }
 body {
-    background-color: skyblue;
+    background-color: var(--background);
+    font-family: "Inter", sans-serif;
+}
+.teal {
+    background-color: var(--teal);
+    color: var(--background);
 }
 .home-bg {
     height: 100vh;
@@ -24,16 +29,19 @@ body {
     z-index: -10000;
 }
 .form-position {
-    width: 700px;
+    width: 50%;
     float: right;
-    align-items: center;
-    display: block;
+    display: flex;
     justify-content: center;
+    align-items: center;
     right: 0;
     background-color: var(--background);
     height: 100vh;
 }
 .login-form {
+    gap: 20px;
+    float: left;
+    align-items: start;
     display: flex;
     width: 500px;
     flex-direction: column;

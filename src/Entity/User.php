@@ -7,13 +7,15 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+
 
 #[ORM\Table(name: '`users`')]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\UniqueConstraint(name: 'UNIQ_IDENTIFIER_EMAIL', fields: ['email'])]
-class User
+class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -92,6 +94,15 @@ class User
 
         return $this;
     }
+    /**
+     * A visual identifier that represents this user.
+     *
+     * @see UserInterface
+     */
+    public function getUserIdentifier(): string
+    {
+        return (string) $this->email;
+    }
 
     public function getClass(): ?string
     {
@@ -110,25 +121,43 @@ class User
         return $this->passwordHash;
     }
 
+    public function getPassword(): ?string
+    {
+        return $this->passwordHash;
+    }
+
+    public function eraseCredentials(): void
+    {
+    }
+
     public function setPasswordHash(string $passwordHash): static
     {
         $this->passwordHash = $passwordHash;
 
         return $this;
     }
-    public function getRole(): array
+    /**
+     * @see UserInterface
+     */
+    public function getRoles(): array
     {
         $role = $this->role;
-        $role[] = 'ROLE_USER';
+        // guarantee every user at least has ROLE_USER
+        $role[] = 'student';
 
         return array_unique($role);
     }
-    public function setRole(array $role): static
+
+    /**
+     * @param list<string> $role
+     */
+    public function setRoles(array $role): static
     {
         $this->role = $role;
 
         return $this;
     }
+
 
     public function isActive(): ?bool
     {
