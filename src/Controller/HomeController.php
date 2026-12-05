@@ -10,6 +10,16 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class HomeController extends AbstractController
 {
+    #[Route('/home', name: 'app_redirect')]
+    public function redirectUrl(): Response
+    {
+        if ($this->isGranted('ROLE_BEHEERDER')) {
+           return $this->redirectToRoute('app_home');
+        } else {
+            return $this->redirectToRoute('app_profile');
+        }
+    }
+
     #[IsGranted('ROLE_BEHEERDER', message: 'You are not allowed to access the admin dashboard.')]
     #[Route('/home/admin', name: 'app_home')]
     public function index(): Response
