@@ -26,7 +26,7 @@ class Category
     /**
      * @var Collection<int, Item>
      */
-    #[ORM\ManyToMany(targetEntity: Item::class, mappedBy: 'categoryId')]
+    #[ORM\OneToMany(targetEntity: Item::class, mappedBy: 'category')]
     private Collection $items;
 
     public function __construct()
@@ -75,7 +75,7 @@ class Category
     {
         if (!$this->items->contains($item)) {
             $this->items->add($item);
-            $item->addCategoryId($this);
+            $item->setCategory($this);
         }
 
         return $this;
@@ -84,7 +84,7 @@ class Category
     public function removeItem(Item $item): static
     {
         if ($this->items->removeElement($item)) {
-            $item->removeCategoryId($this);
+            $item->setCategory($this);
         }
 
         return $this;

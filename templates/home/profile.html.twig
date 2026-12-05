@@ -7,27 +7,70 @@
         <div class="container"> 
             <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
                 <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none"> 
-                <img src="{{asset("imgs/logo-medialab.svg")}}" alt=""> 
+                    <img src="{{ asset("imgs/logo-medialab.svg") }}" alt=""> 
                 </a> 
                 <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
                     <li>
-                        <a href="#" class="nav-link px-2 text-secondary">Home</a>
+                        <a href="#" class="nav-link px-2 navy-color">Home</a>
                     </li> 
-                    <li><a href="#" class="nav-link px-2 text-white">Features</a></li>
-                    <li><a href="#" class="nav-link px-2 text-white">Pricing</a></li>
-                    <li><a href="#" class="nav-link px-2 text-white">FAQs</a></li> 
-                    <li><a href="#" class="nav-link px-2 text-white">About</a></li>
+                    <li><a href="{{ path("app_profile") }}" class="nav-link px-2 navy-color">Mijn leningen</a></li> 
                 </ul>
-               
                 <div class="text-end"> 
 
                     {% if app.user %}
-                        <div class="mb-3">
-                            You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}"><img src="{{ asset("imgs/icon-uitloggen.svg") }}" alt=""></a>
+                        <div class="header-login-info">
+                            <div class="header-login-name">
+                                <p><span class="teal-color">STUDENT</span><br>{{ app.user.name }}</p>
+                            </div>
+                            <p class="profile-icon">{{ characters }}</p>
+
+                            <a href="{{ logout_path() }}">
+                                <img src="{{ asset("imgs/icon-uitloggen.svg") }}" alt="">
+                            </a>
+
                         </div>
                     {% endif %}
                 </div>
             </div>
         </div>
     </header>
+    <div class="profile-container container-md">
+        <div class="profile-layout">
+            <h1 class="profile-icon">{{ characters }}</h1>
+            <div class="row">
+                <div class="col">
+                    <h1>{{ app.user.name }}</h1>
+                    <p>{{ app.user.email }}</p>
+                    <p>Student nummer: <span class="badge rounded-pill teal">{{ app.user.studentNumber }}</span>
+                        <p>Klas: <span class="badge rounded-pill teal">{{ app.user.class }}</span>
+                        </p>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="border rounded-3 overflow-auto">
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Item</th>
+                        <th scope="col">geleend</th>
+                        <th scope="col">Terugbrengen</th>
+                        <th scope="col">Actie</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        
+                        <tr>
+                            <th scope="row">{{ item.id }}</th>
+                            <td>Mark</td>
+                            <td>Otto</td>
+                            <td>@mdo</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 {% endblock %}

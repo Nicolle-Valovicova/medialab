@@ -29,11 +29,8 @@ class Item
     #[ORM\Column(length: 100)]
     private ?string $name = null;
 
-    /**
-     * @var Collection<int, Category>
-     */
-    #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'items')]
-    private Collection $categoryId;
+    #[ORM\ManyToOne(targetEntity: Category::class, inversedBy: 'items')]
+    private ?Category $category = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $description = null;
@@ -47,7 +44,6 @@ class Item
     public function __construct()
     {
         $this->loans = new ArrayCollection();
-        $this->categoryId = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -106,29 +102,18 @@ class Item
         return $this;
     }
 
-    /**
-     * @return Collection<int, Category>
-     */
-    public function getCategoryId(): Collection
+    public function getCategory(): ?Category
     {
-        return $this->categoryId;
+        return $this->category;
     }
 
-    public function addCategoryId(Category $categoryId): static
+    public function setCategory(?Category $category): self
     {
-        if (!$this->categoryId->contains($categoryId)) {
-            $this->categoryId->add($categoryId);
-        }
+        $this->category = $category;
 
         return $this;
     }
-
-    public function removeCategoryId(Category $categoryId): static
-    {
-        $this->categoryId->removeElement($categoryId);
-
-        return $this;
-    }
+   
 
     public function getDescription(): ?string
     {
