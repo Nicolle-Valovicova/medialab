@@ -6,17 +6,8 @@
     <div class="home-bg"></div>
     <div class="form-position">
 
-        <form method="post" class="login-form" novalidate="novalidate" action=app_home">
+        <form method="post" class="login-form" novalidate="novalidate" >
             <img src="{{ asset("/imgs/logo-medialab.svg") }}" height="60px" alt="Medialab Logo">
-            
-           
-
-            {% if app.user %}
-                <div class="mb-3">
-                    You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
-                </div>
-            {% endif %}
-
             <h1 class="h3 mb-3 font-weight-normal">Inloggen</h1>
             <p>Gebruik je email om in te loggen.</p>
             {% if error %}
