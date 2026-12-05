@@ -3,7 +3,10 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Repository\CategoryRepository;
 use App\Repository\ItemRepository;
+use App\Repository\LoanRepository;
+use App\Repository\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -14,7 +17,7 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 
 final class HomeController extends AbstractController
 {
-    
+
     #[Route('/home', name: 'app_redirect')]
     public function redirectUrl(): Response
     {
@@ -36,7 +39,7 @@ final class HomeController extends AbstractController
 
     #[IsGranted('ROLE_STUDENT')]
     #[Route('/home/student', name: 'app_profile')]
-    public function profile(#[CurrentUser] User $user, ItemRepository $itemRepository): Response
+    public function profile(#[CurrentUser] User $user, ItemRepository $itemRepository, CategoryRepository $categoryRepository, LoanRepository $loanRepository, UserRepository $userRepository): Response
     {
         $userName = $user->getUserIdentifier();
         $words = explode(" ", $userName);
@@ -46,13 +49,16 @@ final class HomeController extends AbstractController
             $acronym .= mb_substr($w, 0, 1);
         }
 
-        $items = $itemRepository->findAll();
+        $user = $this->getUser();
+        $items = $user->getLoans();
+        $categories = $categoryRepository->findAll();
 
 
         return $this->render('home/profile.html.twig', [
             'controller_name' => 'HomeController',
             'characters' => $acronym,
-            'items' => $items,
+            'loans' => $items,
+            'categories' => $categories,
         ]);
     }
 }

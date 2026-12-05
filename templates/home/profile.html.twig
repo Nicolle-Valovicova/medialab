@@ -60,13 +60,21 @@
                     </tr>
                 </thead>
                 <tbody>
-                    {% for item in items %}
-                        
+                    {% for loan in loans %}
+                        {% for item in loan.itemId %}
+                            
+                            <tr>
+                                <th scope="row">{{ item.id }}</th>
+                                <td>{{ item.name }}<br><span>{{ item.assetCode }}</span></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
                         <tr>
-                            <th scope="row">{{ item.id }}</th>
-                            <td>Mark</td>
-                            <td>Otto</td>
-                            <td>@mdo</td>
+
+                            <td colspan="5"><p>Geen leningen</p></td>
                         </tr>
                     {% endfor %}
                 </tbody>
