@@ -27,7 +27,7 @@ security:
             logout:
                 path: app_logout
                 # where to redirect after logout
-                # target: app_any_route
+                target: app_login
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -37,8 +37,8 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        - { path: ^/admin, roles: beheerder }
-        - { path: ^/student, roles: student }
+        - { path: ^/home/admin, roles: ROLE_BEHEERDER }
+        - { path: ^/home/student, roles: ROLE_STUDENT }
 
 when@test:
     security:

@@ -143,7 +143,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         $role = $this->role;
         // guarantee every user at least has ROLE_USER
-        $role[] = 'student';
+        $role[] = 'ROLE_STUDENT';
 
         return array_unique($role);
     }
