@@ -47,6 +47,48 @@
                     {% endfor %}
                 </ul>
             </div>
+            <table class="table mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col"> </th>
+                        <th scope="col">Item</th>
+                        <th scope="col">Categorie</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Uitgeleend aan</th>
+                        <th scope="col">Actie</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        {% set openLoan = null %}
+                        {% for loan in item.loans %}
+                            {% if loan.returnedAt is null %}
+                                {% set openLoan = loan %}
+                            {% endif %}
+                                
+                            <tr>
+                                <th scope="row"><img src="{{ asset("imgs/" ~ item.category) }}" alt=""></th>
+                                <td>{{ item.name }}<br><span>{{ item.assetCode }}</span></td>
+                                {% for name in loan.userId %}
+                                    <td>{{ name.name }}</td>
+                                {% endfor %}
+                                <td>
+                                    {% if openLoan %}
+                                        <span class="badge rounded-pill ">Uitgeleend t/m {{ item.dueAt }}</span>
+                                    {% endif %}
+                                    {% if not openLoan %}
+                                        <span class="badge rounded-pill ">Beschikbaar</span>
+                                    {% endif %}
+                                    {% if openLoan and overdue %}
+                                        <span class="badge rounded-pill ">{{ daysLate }} te laat</span>
+                                    {% endif %}
+                                    
+                                </td>
+                        {% endfor %}
+                    {% endfor %}
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 {% endblock %}

@@ -30,13 +30,15 @@ final class HomeController extends AbstractController
 
     #[IsGranted('ROLE_BEHEERDER', message: 'You are not allowed to access the admin dashboard.')]
     #[Route('/home/admin', name: 'app_home')]
-    public function index(CategoryRepository $categoryRepository): Response
+    public function index(CategoryRepository $categoryRepository, ItemRepository $itemRepository): Response
     {
         $categories = $categoryRepository->findAll();
+        $items = $itemRepository->findAll();
 
         return $this->render('home/index.html.twig', [
             'controller_name' => 'HomeController',
             'categories' => $categories,
+            'items'=>$items,
 
         ]);
     }
