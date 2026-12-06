@@ -90,9 +90,14 @@ flex-direction: column;
     background-color: white;
     border-radius: 15px;
     width: fit-content;
+    height: fit-content;
 }
 .category-items{
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+.home-layout{
+    display: flex;
+    gap: 20px;
 }

@@ -34,8 +34,8 @@
             </div>
         </div>
     </header>
-    <div class="container">
-        <div class="row">
+    <div class="container mt-5">
+        <div class="home-layout">
             <div class="list-group category-menu">
                 <p>CATEGORIE</p>
                 <ul class="category-items">
@@ -47,6 +47,9 @@
                     {% endfor %}
                 </ul>
             </div>
+            <div class="col">
+                <h2>Apparatuur</h2>
+
             <table class="table mb-0">
                 <thead>
                     <tr>
@@ -65,30 +68,45 @@
                             {% if loan.returnedAt is null %}
                                 {% set openLoan = loan %}
                             {% endif %}
-                                
-                            <tr>
-                                <th scope="row"><img src="{{ asset("imgs/" ~ item.category) }}" alt=""></th>
-                                <td>{{ item.name }}<br><span>{{ item.assetCode }}</span></td>
-                                {% for name in loan.userId %}
-                                    <td>{{ name.name }}</td>
-                                {% endfor %}
-                                <td>
-                                    {% if openLoan %}
-                                        <span class="badge rounded-pill ">Uitgeleend t/m {{ item.dueAt }}</span>
-                                    {% endif %}
-                                    {% if not openLoan %}
-                                        <span class="badge rounded-pill ">Beschikbaar</span>
-                                    {% endif %}
-                                    {% if openLoan and overdue %}
-                                        <span class="badge rounded-pill ">{{ daysLate }} te laat</span>
-                                    {% endif %}
-                                    
-                                </td>
                         {% endfor %}
+                                
+                        <tr>
+                            <th scope="row"><img src="{{ asset("imgs/" ~ item.category.icon) }}" alt=""></th>
+                            <td>{{ item.name }}<br><span>{{ item.assetCode }}</span></td>
+                            <td>{{ item.category.name }}</td>
+                            <td>
+                                {% if openLoan and openLoan.dueAt < date('today') %}
+                                    <span class="badge rounded-pill text-bg-danger">Te laat</span>
+                                {% elseif openLoan %}
+                                    <span class="badge rounded-pill text-bg-warning">Uitgeleend t/m {{ openLoan.dueAt|date('d-m-Y') }}</span>
+                                {% else %}
+                                    <span class="badge rounded-pill text-bg-success">Beschikbaar</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if openLoan %}
+                                    {% for name in openLoan.userId %}
+                                        {{ name.name }}
+                                    {% endfor %}
+                                {% else %}
+                                    <p>-</p>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if openLoan %}
+                                    <a href="#" class="btn ">Retour</a> 
+
+                                {% else %}
+                                    <a href="#" class="btn teal">Uitlenen</a> 
+                                {% endif %}
+                            </td>
+                                    
+                        </tr>
                     {% endfor %}
-                    </tr>
                 </tbody>
             </table>
+            </div>
+
         </div>
     </div>
 {% endblock %}
