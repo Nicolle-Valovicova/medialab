@@ -46,7 +46,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     /**
      * @var Collection<int, Loan>
      */
-    #[ORM\ManyToMany(targetEntity: Loan::class, mappedBy: 'userId')]
+    #[ORM\OneToMany(targetEntity: Loan::class, mappedBy: 'user')]
     private Collection $loans;
 
     public function __construct()
@@ -183,7 +183,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         if (!$this->loans->contains($loan)) {
             $this->loans->add($loan);
-            $loan->addUserId($this);
+            $loan->setUser($this);
         }
 
         return $this;
@@ -192,9 +192,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function removeLoan(Loan $loan): static
     {
         if ($this->loans->removeElement($loan)) {
-            $loan->removeUserId($this);
+            // set the owning side to null (unless already changed)
+            if ($loan->getUser() === $this) {
+                $loan->setUser(null);
+            }
         }
 
         return $this;
     }
+
+   
 }

@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Uitlenen{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Uitlenen</h1>
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+            <button type="submit" class="btn teal">Opslaan</button>
+            <a href="{{ path('app_home') }}" class="btn">Annuleren</a>
+        {{ form_end(form) }}
+    </div>
+{% endblock %}

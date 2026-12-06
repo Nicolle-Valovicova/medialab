@@ -61,16 +61,15 @@
                 </thead>
                 <tbody>
                     {% for loan in loans %}
-                        {% for item in loan.itemId %}
+                        {% set item = loan.item %}
                             
                             <tr>
                                 <th scope="row">{{ item.id }}</th>
                                 <td>{{ item.name }}<br><span>{{ item.assetCode }}</span></td>
-                                <td>{{ item.loanedAt|date('d-m-Y') }}</td>
-                                <td>{{ dueAt|date('d-m-Y') }}</td>
+                                <td>{{ loan.loanedAt|date('d-m-Y') }}</td>
+                                <td>{{ loan.dueAt|date('d-m-Y') }}</td>
                                 <td><button>Terugbrengen</button></td>
                             </tr>
-                        {% endfor %}
                     {% else %}
                         <tr>
 

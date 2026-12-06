@@ -23,7 +23,10 @@
                         <div class="header-login-info">
                             <div class="header-login-name">
                                 <p><span class="teal-color">BEHEERDER</span><br>{{ app.user.name }}</p>
+
                             </div>
+                            <p class="profile-icon">{{ characters }}</p>
+
                             <a href="{{ logout_path() }}">
                                 <img src="{{ asset("imgs/icon-uitloggen.svg") }}" alt="">
                             </a>
@@ -50,61 +53,59 @@
             <div class="col">
                 <h2>Apparatuur</h2>
 
-            <table class="table mb-0">
-                <thead>
-                    <tr>
-                        <th scope="col"> </th>
-                        <th scope="col">Item</th>
-                        <th scope="col">Categorie</th>
-                        <th scope="col">Status</th>
-                        <th scope="col">Uitgeleend aan</th>
-                        <th scope="col">Actie</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {% for item in items %}
-                        {% set openLoan = null %}
-                        {% for loan in item.loans %}
-                            {% if loan.returnedAt is null %}
-                                {% set openLoan = loan %}
-                            {% endif %}
-                        {% endfor %}
-                                
+                <table class="table mb-0">
+                    <thead>
                         <tr>
-                            <th scope="row"><img src="{{ asset("imgs/" ~ item.category.icon) }}" alt=""></th>
-                            <td>{{ item.name }}<br><span>{{ item.assetCode }}</span></td>
-                            <td>{{ item.category.name }}</td>
-                            <td>
-                                {% if openLoan and openLoan.dueAt < date('today') %}
-                                    <span class="badge rounded-pill text-bg-danger">Te laat</span>
-                                {% elseif openLoan %}
-                                    <span class="badge rounded-pill text-bg-warning">Uitgeleend t/m {{ openLoan.dueAt|date('d-m-Y') }}</span>
-                                {% else %}
-                                    <span class="badge rounded-pill text-bg-success">Beschikbaar</span>
-                                {% endif %}
-                            </td>
-                            <td>
-                                {% if openLoan %}
-                                    {% for name in openLoan.userId %}
-                                        {{ name.name }}
-                                    {% endfor %}
-                                {% else %}
-                                    <p>-</p>
-                                {% endif %}
-                            </td>
-                            <td>
-                                {% if openLoan %}
-                                    <a href="#" class="btn ">Retour</a> 
-
-                                {% else %}
-                                    <a href="#" class="btn teal">Uitlenen</a> 
-                                {% endif %}
-                            </td>
-                                    
+                            <th scope="col"> </th>
+                            <th scope="col">Item</th>
+                            <th scope="col">Categorie</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Uitgeleend aan</th>
+                            <th scope="col">Actie</th>
                         </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                            {% set openLoan = null %}
+                            {% for loan in item.loans %}
+                                {% if loan.returnedAt is null %}
+                                    {% set openLoan = loan %}
+                                {% endif %}
+                            {% endfor %}
+                                
+                            <tr>
+                                <th scope="row"><img src="{{ asset("imgs/" ~ item.category.icon) }}" alt=""></th>
+                                <td>{{ item.name }}<br><span>{{ item.assetCode }}</span></td>
+                                <td>{{ item.category.name }}</td>
+                                <td>
+                                    {% if openLoan and openLoan.dueAt < date('today') %}
+                                        <span class="badge rounded-pill text-bg-danger">Te laat</span>
+                                    {% elseif openLoan %}
+                                        <span class="badge rounded-pill text-bg-warning">Uitgeleend t/m {{ openLoan.dueAt|date('d-m-Y') }}</span>
+                                    {% else %}
+                                        <span class="badge rounded-pill text-bg-success">Beschikbaar</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if openLoan %}
+                                        {{ openLoan.user.name }}
+                                    {% else %}
+                                        <p>-</p>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if openLoan %}
+                                        <a href="#" class="btn ">Retour</a> 
+
+                                    {% else %}
+                                        <a href="{{ path("app_loan", {'id': item.id}) }}" class="btn teal">Uitlenen</a>
+                                    {% endif %}
+                                </td>
+                                    
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
 
         </div>

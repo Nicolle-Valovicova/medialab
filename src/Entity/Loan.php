@@ -17,17 +17,13 @@ class Loan
     #[ORM\Column(options: ['unsigned' => true])]
     private ?int $id = null;
 
-    /**
-     * @var Collection<int, Item>
-     */
-    #[ORM\ManyToMany(targetEntity: Item::class, inversedBy: 'loans')]
-    private Collection $itemId;
+    #[ORM\ManyToOne(inversedBy: 'loans')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?Item $item = null;
 
-    /**
-     * @var Collection<int, User>
-     */
-    #[ORM\ManyToMany(targetEntity: User::class, inversedBy: 'loans')]
-    private Collection $userId;
+    #[ORM\ManyToOne(inversedBy: 'loans')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $user = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $loanedAt = null;
@@ -41,65 +37,32 @@ class Loan
     #[ORM\Column(type: Types::SIMPLE_ARRAY, nullable: true)]
     private ?array $returnedCondition = null;
 
-    public function __construct()
-    {
-        $this->itemId = new ArrayCollection();
-        $this->userId = new ArrayCollection();
-    }
-
+  
     public function getId(): ?int
     {
         return $this->id;
     }
-
-    /**
-     * @return Collection<int, Item>
-     */
-    public function getItemId(): Collection
+    public function getItem(): ?Item
     {
-        return $this->itemId;
+        return $this->item;
     }
 
-    public function addItemId(Item $itemId): static
+    public function setItem(?Item $item): static
     {
-        if (!$this->itemId->contains($itemId)) {
-            $this->itemId->add($itemId);
-        }
-
+        $this->item = $item;
         return $this;
     }
 
-    public function removeItemId(Item $itemId): static
+    public function getUser(): ?User
     {
-        $this->itemId->removeElement($itemId);
+        return $this->user;
+    }
 
+    public function setUser(?User $user): static
+    {
+        $this->user = $user;
         return $this;
     }
-
-    /**
-     * @return Collection<int, User>
-     */
-    public function getUserId(): Collection
-    {
-        return $this->userId;
-    }
-
-    public function addUserId(User $userId): static
-    {
-        if (!$this->userId->contains($userId)) {
-            $this->userId->add($userId);
-        }
-
-        return $this;
-    }
-
-    public function removeUserId(User $userId): static
-    {
-        $this->userId->removeElement($userId);
-
-        return $this;
-    }
-
     public function getLoanedAt(): ?\DateTimeImmutable
     {
         return $this->loanedAt;
@@ -147,4 +110,5 @@ class Loan
 
         return $this;
     }
+
 }

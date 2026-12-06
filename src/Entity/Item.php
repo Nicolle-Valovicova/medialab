@@ -17,12 +17,6 @@ class Item
     #[ORM\Column(options: ['unsigned' => true])]
     private ?int $id = null;
 
-    /**
-     * @var Collection<int, Loan>
-     */
-    #[ORM\ManyToMany(targetEntity: Loan::class, mappedBy: 'itemId')]
-    private Collection $loans;
-
     #[ORM\Column(length: 12)]
     private ?string $assetCode = null;
 
@@ -41,6 +35,12 @@ class Item
     #[ORM\Column]
     private ?int $maxDays = null;
 
+    /**
+     * @var Collection<int, Loan>
+     */
+    #[ORM\OneToMany(targetEntity: Loan::class, mappedBy: 'item')]
+    private Collection $loans;
+
     public function __construct()
     {
         $this->loans = new ArrayCollection();
@@ -49,33 +49,6 @@ class Item
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    /**
-     * @return Collection<int, Loan>
-     */
-    public function getLoans(): Collection
-    {
-        return $this->loans;
-    }
-
-    public function addLoan(Loan $loan): static
-    {
-        if (!$this->loans->contains($loan)) {
-            $this->loans->add($loan);
-            $loan->addItemId($this);
-        }
-
-        return $this;
-    }
-
-    public function removeLoan(Loan $loan): static
-    {
-        if ($this->loans->removeElement($loan)) {
-            $loan->removeItemId($this);
-        }
-
-        return $this;
     }
 
     public function getAssetCode(): ?string
@@ -147,6 +120,36 @@ class Item
     public function setMaxDays(int $maxDays): static
     {
         $this->maxDays = $maxDays;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Loan>
+     */
+    public function getLoans(): Collection
+    {
+        return $this->loans;
+    }
+
+    public function addLoan(Loan $loan): static
+    {
+        if (!$this->loans->contains($loan)) {
+            $this->loans->add($loan);
+            $loan->setItem($this);
+        }
+
+        return $this;
+    }
+
+    public function removeLoan(Loan $loan): static
+    {
+        if ($this->loans->removeElement($loan)) {
+            // set the owning side to null (unless already changed)
+            if ($loan->getItem() === $this) {
+                $loan->setItem(null);
+            }
+        }
 
         return $this;
     }
