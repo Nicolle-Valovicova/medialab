@@ -1,0 +1,125 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello DisplayController!{% endblock %}
+
+{% block body %}
+    <style>
+        .example-wrapper {
+            margin: 1em auto;
+            max-width: 800px;
+            width: 95%;
+            font: 18px/1.5 sans-serif;
+        }
+        .example-wrapper code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+        }
+    </style>
+    <header class="p-3 ">
+        <div class="container"> 
+            <div class="d-flex flex-wrap align-items-center justify-content-center justify-content-lg-start">
+                <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-white text-decoration-none"> 
+                    <img src="{{ asset("imgs/logo-medialab.svg") }}" alt=""> 
+                </a> 
+                <ul class="nav col-12 col-lg-auto me-lg-auto mb-2 justify-content-center mb-md-0">
+                    <li>
+                        <a href="#" class="nav-link px-2 navy-color">Home</a>
+                    </li> 
+                    <li><a href="#" class="nav-link px-2 navy-color">Uitlenen</a></li>
+                    <li><a href="#" class="nav-link px-2 navy-color">Te laat</a></li>
+                    <li><a href="#" class="nav-link px-2 navy-color">Mijn leningen</a></li> 
+                </ul>
+               
+                <div class="text-end"> 
+                    {% if app.user %}
+                        <div class="header-login-info">
+                            <div class="header-login-name">
+                                <p><span class="teal-color">BEHEERDER</span><br>{{ app.user.name }}</p>
+
+                            </div>
+                            {# <p class="profile-icon">{{ characters }}</p> #}
+
+                            <a href="{{ logout_path() }}">
+                                <img src="{{ asset("imgs/icon-uitloggen.svg") }}" alt="">
+                            </a>
+
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+   <div class="container mt-5">
+        <div class="home-layout">
+            <div class="list-group category-menu">
+                <p>CATEGORIE</p>
+                <ul class="category-items">
+                    <a href="{{path("app_home")}}" class="nav-link px-2 navy-color">Alle apparatuur</a>
+                    {% for category in categories %}
+                    
+                        <a href="{{ path('app_display', {'category': category.name}) }}" class="nav-link px-2 navy-color"><img src="{{ asset("imgs/" ~ category.icon) }}" alt="">
+                            {{ category.name }}</a>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="col">
+                <h2>Apparatuur</h2>
+
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col"> </th>
+                            <th scope="col">Item</th>
+                            <th scope="col">Categorie</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Uitgeleend aan</th>
+                            <th scope="col">Actie</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                            {% set openLoan = null %}
+                            {% for loan in item.loans %}
+                                {% if loan.returnedAt is null %}
+                                    {% set openLoan = loan %}
+                                {% endif %}
+                            {% endfor %}
+                                
+                            <tr>
+                                <th scope="row"><img src="{{ asset("imgs/" ~ item.category.icon) }}" alt=""></th>
+                                <td>{{ item.name }}<br><span>{{ item.assetCode }}</span></td>
+                                <td>{{ item.category.name }}</td>
+                                <td>
+                                    {% if openLoan and openLoan.dueAt < date('today') %}
+                                        <span class="badge rounded-pill text-bg-danger">Te laat</span>
+                                    {% elseif openLoan %}
+                                        <span class="badge rounded-pill text-bg-warning">Uitgeleend t/m {{ openLoan.dueAt|date('d-m-Y') }}</span>
+                                    {% else %}
+                                        <span class="badge rounded-pill text-bg-success">Beschikbaar</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if openLoan %}
+                                        {{ openLoan.user.name }}
+                                    {% else %}
+                                        <p>-</p>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if openLoan %}
+                                        <a href="#" class="btn ">Retour</a> 
+
+                                    {% else %}
+                                        <a href="{{ path("app_loan", {'id': item.id}) }}" class="btn teal">Uitlenen</a>
+                                    {% endif %}
+                                </td>
+                                    
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}
