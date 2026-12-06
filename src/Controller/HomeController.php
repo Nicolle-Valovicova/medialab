@@ -30,16 +30,20 @@ final class HomeController extends AbstractController
 
     #[IsGranted('ROLE_BEHEERDER', message: 'You are not allowed to access the admin dashboard.')]
     #[Route('/home/admin', name: 'app_home')]
-    public function index(): Response
+    public function index(CategoryRepository $categoryRepository): Response
     {
+        $categories = $categoryRepository->findAll();
+
         return $this->render('home/index.html.twig', [
             'controller_name' => 'HomeController',
+            'categories' => $categories,
+
         ]);
     }
 
     #[IsGranted('ROLE_STUDENT')]
     #[Route('/home/student', name: 'app_profile')]
-    public function profile(#[CurrentUser] User $user, ItemRepository $itemRepository, CategoryRepository $categoryRepository, LoanRepository $loanRepository, UserRepository $userRepository): Response
+    public function profile(#[CurrentUser] User $user): Response
     {
         $userName = $user->getUserIdentifier();
         $words = explode(" ", $userName);
@@ -51,14 +55,12 @@ final class HomeController extends AbstractController
 
         $user = $this->getUser();
         $items = $user->getLoans();
-        $categories = $categoryRepository->findAll();
 
 
         return $this->render('home/profile.html.twig', [
             'controller_name' => 'HomeController',
             'characters' => $acronym,
             'loans' => $items,
-            'categories' => $categories,
         ]);
     }
 }

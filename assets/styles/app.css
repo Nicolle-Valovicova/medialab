@@ -85,3 +85,14 @@ flex-direction: column;
     height: fit-content;
     background-color: var(--yellow);
 }
+.category-menu{
+    padding: 20px;
+    background-color: white;
+    border-radius: 15px;
+    width: fit-content;
+}
+.category-items{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}

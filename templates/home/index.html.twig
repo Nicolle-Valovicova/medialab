@@ -22,7 +22,7 @@
                     {% if app.user %}
                         <div class="header-login-info">
                             <div class="header-login-name">
-                                <p><span class="teal-color">BEHEERDERE</span><br>{{ app.user.name }}</p>
+                                <p><span class="teal-color">BEHEERDER</span><br>{{ app.user.name }}</p>
                             </div>
                             <a href="{{ logout_path() }}">
                                 <img src="{{ asset("imgs/icon-uitloggen.svg") }}" alt="">
@@ -34,4 +34,19 @@
             </div>
         </div>
     </header>
+    <div class="container">
+        <div class="row">
+            <div class="list-group category-menu">
+                <p>CATEGORIE</p>
+                <ul class="category-items">
+                    <a href="#" class="nav-link px-2 navy-color">Alle apparatuur</a>
+                    {% for category in categories %}
+                    
+                        <a href="#" class="nav-link px-2 navy-color"><img src="{{ asset("imgs/" ~ category.icon) }}" alt="">
+                            {{ category.name }}</a>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
 {% endblock %}
