@@ -17,7 +17,7 @@ class LoanType extends AbstractType
         $builder
             ->add('loanedAt', null, [
                 'widget' => 'single_text',
-                'label' => 'Geleend op'
+                'label' => 'Geleend op',
                 
             ])
             ->add('dueAt', null, [

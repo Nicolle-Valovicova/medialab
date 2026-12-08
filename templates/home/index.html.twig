@@ -95,7 +95,7 @@
                                 </td>
                                 <td>
                                     {% if openLoan %}
-                                        <a href="#" class="btn ">Retour</a> 
+                                        <a href="{{ path("app_retour", {'id': item.id}) }}" class="btn ">Retour</a> 
 
                                     {% else %}
                                         <a href="{{ path("app_loan", {'id': item.id}) }}" class="btn teal">Uitlenen</a>

@@ -34,8 +34,9 @@ class Loan
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $returnedAt = null;
 
-    #[ORM\Column(type: Types::SIMPLE_ARRAY, nullable: true)]
-    private ?array $returnedCondition = null;
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $returnedCondition = null;
+
 
   
     public function getId(): ?int
@@ -99,16 +100,18 @@ class Loan
         return $this;
     }
 
-    public function getReturnedCondition(): ?array
+    public function getReturnedCondition(): ?string
     {
         return $this->returnedCondition;
     }
 
-    public function setReturnedCondition(?array $returnedCondition): static
+    public function setReturnedCondition(?string $returnedCondition): static
     {
         $this->returnedCondition = $returnedCondition;
 
         return $this;
     }
+
+ 
 
 }

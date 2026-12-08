@@ -56,7 +56,6 @@
                         <th scope="col">Item</th>
                         <th scope="col">geleend</th>
                         <th scope="col">Terugbrengen</th>
-                        <th scope="col">Actie</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -68,7 +67,6 @@
                                 <td>{{ item.name }}<br><span>{{ item.assetCode }}</span></td>
                                 <td>{{ loan.loanedAt|date('d-m-Y') }}</td>
                                 <td>{{ loan.dueAt|date('d-m-Y') }}</td>
-                                <td><button>Terugbrengen</button></td>
                             </tr>
                     {% else %}
                         <tr>

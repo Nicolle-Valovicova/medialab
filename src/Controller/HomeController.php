@@ -18,7 +18,7 @@ use Symfony\Component\Security\Http\Attribute\CurrentUser;
 final class HomeController extends AbstractController
 {
 
-    #[Route('/home', name: 'app_redirect')]
+    #[Route('/', name: 'app_redirect')]
     public function redirectUrl(): Response
     {
         if ($this->isGranted('ROLE_BEHEERDER')) {

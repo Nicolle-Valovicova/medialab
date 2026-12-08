@@ -31,13 +31,14 @@ class LoanRepository extends ServiceEntityRepository
 //        ;
 //    }
 
-//    public function findOneBySomeField($value): ?Loan
-//    {
-//        return $this->createQueryBuilder('l')
-//            ->andWhere('l.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+   public function findActiveLoanByItem($item): ?Loan
+   {
+       return $this->createQueryBuilder('l')
+           ->andWhere('l.item = :item')
+           ->andWhere('l.returnedAt IS NULL')
+           ->setParameter('item', $item)
+           ->getQuery()
+           ->getOneOrNullResult()
+       ;
+   }
 }
